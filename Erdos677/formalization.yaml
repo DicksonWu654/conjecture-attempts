@@ -5,10 +5,10 @@ project:
     if the earlier block contains a positive power of a prime. The proof compares the block products and
     checks the bounded remaining cases in Lean.
   authors:
-  - Dickson
+  - Dickson Wu
   license: Apache-2.0
   responsible_maintainers:
-  - Dickson
+  - Dickson Wu
 classification:
   arxiv:
   - math.NT
@@ -28,7 +28,7 @@ sources:
   type: paper
   relationship: background
   id: https://ijmttjournal.org/public/assets/volume-72/issue-9/IJMTT-V72I9P101.pdf
-  location: Sections 5–6 and 8
+  location: Sections 5-6 and 8
   note: Published product bounds and exclusions for a prime power in the later block.
 - title: Cambie on Erdős Problem 677
   type: paper

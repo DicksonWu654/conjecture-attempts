@@ -12,7 +12,7 @@ In the remaining rectangle $0\le n<75$ and $0\le m<146$, Lean checks every disjo
 
 ## Prior work
 
-Cambie treats length two. Danesh and Bianchetti analyze lengths three and four and exclude prime powers in the later block of any collision. Their work supplies related product bounds. A linked Lean project formalizes prime-power support and other reductions. The partial job found no earlier statement of the length-five exclusion with a prime power in the earlier block. [Erdős forum](https://www.erdosproblems.com/forum/thread/677) · [Cambie](https://arxiv.org/abs/2410.09138) · [Danesh and Bianchetti, §§5–6 and 8](https://ijmttjournal.org/public/assets/volume-72/issue-9/IJMTT-V72I9P101.pdf) · [Related Lean project](https://github.com/qrdlgit/erdos677)
+Cambie treats length two. Danesh and Bianchetti analyze lengths three and four and exclude prime powers in the later block of any collision. Their work supplies related product bounds. A linked Lean project formalizes prime-power support and other reductions. The partial job found no earlier statement of the length-five exclusion with a prime power in the earlier block. [Erdős forum](https://www.erdosproblems.com/forum/thread/677) · [Cambie](https://arxiv.org/abs/2410.09138) · [Danesh and Bianchetti, §§5-6 and 8](https://ijmttjournal.org/public/assets/volume-72/issue-9/IJMTT-V72I9P101.pdf) · [Related Lean project](https://github.com/qrdlgit/erdos677)
 
 ## Reproduce
 

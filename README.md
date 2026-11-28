@@ -1,26 +1,32 @@
 # Conjecture attempts
 
-We attempted open conjectures from OEIS and Erdős Problems with gpt-6.2-sol and gpt-6.2-astra through Codex. Lean checks every proof. Separate review jobs checked the four complete claims against their sources and looked for prior work. The two partial claims received a separate audit of their statements, proof scope, and axioms during packaging.
+I pointed gpt-6.2-sol and gpt-6.2-astra (run through Codex) at small open conjectures from OEIS and Erdős Problems to see what they could actually settle. Lean checks every proof in this repo. A separate review job then checked each complete claim against its source and searched for earlier work, and that search changed the verdicts: one "new" proof turned out to be a 2018 olympiad problem.
+
+Short version: one result looks genuinely new (A288260), two are true but routine, one was already known, two are partial, and the searches found nothing in the ranges listed.
 
 | Item | Verdict | Result |
 | --- | --- | --- |
 | [A288260](A288260/) | New proof found in this project | Both substitution lengths satisfy the OEIS recurrence. The literature search found no earlier proof of either identity. |
-| [A366561](A366561/) | Routine | Oudra’s signed divisor sum holds on the published domain. The zero biconditional fails at `(4, 2)`. |
-| [A291561](A291561/) | Routine | Scheuerle’s closed form follows by coefficient extraction. Sequence Machine reports an equivalent formula from 2022 without a proof. |
+| [A366561](A366561/) | Routine | Oudra's signed divisor sum holds on the published domain. The zero biconditional fails at `(4, 2)`. |
+| [A291561](A291561/) | Routine | Scheuerle's closed form follows by coefficient extraction. Sequence Machine reports an equivalent formula from 2022 without a proof. |
 | [A074882](A074882/) | Already known | Formalizes the strict inequality from the 2018 USA IMO Team Selection Test. |
 | [A004290](A004290/) | Partial | Strict record inequality for every admissible input at `k = 0, 1, 2`, the linear range, and several infinite families. Every prime power in range is excluded as a tie. |
 | [Erdős #677](Erdos677/) | Partial | Two disjoint length-five blocks have distinct LCMs when the earlier block contains a prime power. |
-| [A071524](searches/) | Null search | Matrix sizes 29–16,384 inclusive. |
-| [A067599](searches/) | Null search | Integers 2–100,000,000 by direct sweep and 100,000,001–9,999,999,999,999,999,999 by constrained tuples, inclusive. |
-| [A100474](searches/) | Null search | Computed indices 2–1,000 and tested 3–1,000 for primality. |
-| [A108301](searches/) | Null search | Fermat indices 28–31 inclusive. Index 27 was used for calibration. |
+| [A071524](searches/) | Null search | Matrix sizes 29-16,384 inclusive. |
+| [A067599](searches/) | Null search | Integers 2-100,000,000 by direct sweep and 100,000,001-9,999,999,999,999,999,999 by constrained tuples, inclusive. |
+| [A100474](searches/) | Null search | Computed indices 2-1,000 and tested 3-1,000 for primality. |
+| [A108301](searches/) | Null search | Fermat indices 28-31 inclusive. Index 27 was used for calibration. |
 | [A004290](searches/) | Null search | Exhaustive for `1 ≤ k ≤ 6` and `0 ≤ n ≤ 10^k − 2`. The larger-repunit search covered `2 ≤ q ≤ 10,000`, `7 ≤ t ≤ 72`, and the factors described in the search notes. A separate long-division screen covered every `2 ≤ q ≤ 10,000,000` coprime to 10. |
 
-## Method
+A null search only covers its range. It doesn't settle the conjecture either way.
 
-The proof jobs read the source statements, developed arguments, and formalized them in Lean. The review jobs checked statement fidelity, inspected proof assumptions, and searched for antecedents. The finite searches used exact arithmetic or compositeness witnesses. Their verdicts apply to the recorded ranges.
+## How it was checked
 
-Each proof project pins Lean and Mathlib. `Challenge.lean` is Palomar’s statement file. It contains the deliberate theorem placeholders used by Comparator. `Solution.lean` and its supporting modules contain checked proofs. Comparator checks that the Solution proves the Challenge statements using only Lean’s standard axioms.
+The proof jobs read the source statements, worked out arguments, and formalized them in Lean. The review jobs checked that each Lean statement says what the source says, looked at the proof assumptions, and searched for prior work. The finite searches used exact arithmetic or compositeness witnesses.
+
+Each proof project pins Lean and Mathlib and follows the Palomar layout. `Challenge.lean` holds the statement, with placeholder proofs that Comparator replaces. `Solution.lean` and its supporting modules hold the checked proofs. Comparator confirms the Solution proves the Challenge statements using only Lean's standard axioms (propext, Classical.choice, Quot.sound).
+
+The review verdicts are agent reviews, not peer review. If you spot a mistake or an earlier proof I missed, please open an issue.
 
 ## Reproduce
 

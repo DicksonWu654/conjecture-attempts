@@ -1,14 +1,14 @@
 version: v0.4
 project:
-  name: Oudra’s signed divisor sum for A366561
-  description: The number of pairs whose square difference has gcd k with n satisfies Oudra’s signed divisor-sum
+  name: Oudra's signed divisor sum for A366561
+  description: The number of pairs whose square difference has gcd k with n satisfies Oudra's signed divisor-sum
     identity for positive indices. The same count refutes the proposed zero biconditional at (4, 2). The
     odd case is a consequence of an earlier theorem of Tóth.
   authors:
-  - Dickson
+  - Dickson Wu
   license: Apache-2.0
   responsible_maintainers:
-  - Dickson
+  - Dickson Wu
 classification:
   arxiv:
   - math.NT

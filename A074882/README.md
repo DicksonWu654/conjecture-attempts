@@ -17,7 +17,7 @@ For all the other primes $0\le B_r\le A_r$ and $A_r\ge2$. Hence $n-\sigma(n)D_S\
 
 ## Prior work
 
-Ashwin Sah posed the equivalent order-statistic statement as Problem 1 of the 2018 USA IMO Team Selection Test, administered in December 2017. The $n$-th positive integer coprime to $n$ exceeds $\sigma(n)$ exactly when fewer than $n$ values are counted through that cutoff. Evan Chen’s notes include a short block-counting solution. The second solution, credited to Borsenco and Chen, uses the same density product, error bound, and prime-gap estimate as the Lean proof. This is a formalization of a known olympiad theorem. [Contest paper](https://web.evanchen.cc/exams/IMO-2018-TST.pdf#page=1) · [Solutions](https://web.evanchen.cc/exams/sols-TST-IMO-2018.pdf#page=3) · [2020 discussion](https://math.stackexchange.com/questions/3775883/usa-tst-2018-p1-prove-that-the-n-textth-smallest-positive-integer-relati)
+Ashwin Sah posed the equivalent order-statistic statement as Problem 1 of the 2018 USA IMO Team Selection Test, administered in December 2017. The $n$-th positive integer coprime to $n$ exceeds $\sigma(n)$ exactly when fewer than $n$ values are counted through that cutoff. Evan Chen's notes include a short block-counting solution. The second solution, credited to Borsenco and Chen, uses the same density product, error bound, and prime-gap estimate as the Lean proof. This is a formalization of a known olympiad theorem. [Contest paper](https://web.evanchen.cc/exams/IMO-2018-TST.pdf#page=1) · [Solutions](https://web.evanchen.cc/exams/sols-TST-IMO-2018.pdf#page=3) · [2020 discussion](https://math.stackexchange.com/questions/3775883/usa-tst-2018-p1-prove-that-the-n-textth-smallest-positive-integer-relati)
 
 ## Reproduce
 

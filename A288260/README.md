@@ -32,7 +32,7 @@ For the second rule, a block word consists of a prefix $P$ or $Q$, a list of int
 | $Y$ | `10` | $Z$ |
 | $Z$ | `100` | $BAX$ |
 
-Every scanned non-prefix block starts with a zero. The table moves that zero to the end of the preceding block’s output. The prefix gains a zero, each internal gap trades one leading zero for a trailing zero, and the final block drops its leading zero. Concatenation cancels all these boundary moves. The block images preserve the prefix, internal, and final roles.
+Every scanned non-prefix block starts with a zero. The table moves that zero to the end of the preceding block's output. The prefix gains a zero, each internal gap trades one leading zero for a trailing zero, and the final block drops its leading zero. Concatenation cancels all these boundary moves. The block images preserve the prefix, internal, and final roles.
 
 For each table let $L_j(b)$ be the decoded length of block $b$ after $j$ block substitutions. Start with the code lengths and compute each next row by summing the entries for the letters in the block images. The resulting rows verify $L_4=2L_3+2L_1-3L_0$ on each block.
 
@@ -41,11 +41,11 @@ For each table let $L_j(b)$ be the decoded length of block $b$ after $j$ block s
 | First, $S,A,B,C,D$ | 2, 2, 3, 4, 5 | 4, 4, 7, 8, 11 | 8, 8, 15, 18, 23 | 16, 18, 31, 38, 49 | 34, 38, 67, 80, 105 |
 | Second, $P,Q,A,B,C,X,Y,Z$ | 1, 2, 2, 3, 4, 1, 2, 3 | 2, 5, 4, 7, 8, 2, 3, 6 | 5, 10, 8, 15, 18, 3, 6, 13 | 10, 21, 18, 31, 38, 6, 13, 26 | 21, 46, 38, 67, 80, 13, 26, 55 |
 
-Lengths add over letters. Apply the row identity to the block word after any number of rounds to obtain the recurrence. The $S$ column gives the first rule’s initial values. The $P,A,X$ columns give the second rule’s lengths $4,8,16,34$ after rounds 1–4. Its starting length is 2 and $34=2\cdot16+2\cdot4-3\cdot2$. Both sequences now have the asserted initial values and recurrence.
+Lengths add over letters. Apply the row identity to the block word after any number of rounds to obtain the recurrence. The $S$ column gives the first rule's initial values. The $P,A,X$ columns give the second rule's lengths $4,8,16,34$ after rounds 1-4. Its starting length is 2 and $34=2\cdot16+2\cdot4-3\cdot2$. Both sequences now have the asserted initial values and recurrence.
 
 ## Prior work
 
-The separate review found no public proof of these exact identities in the OEIS histories, companion entries, or targeted literature searches. Dekking gave an analogous recoding proof for a different rule in A288176. The contribution here is the finite recoding for the two stated rules, including the boundary correction for the second one. Priority beyond the sources searched remains open. [A288260 history](https://oeis.org/history?seq=A288260) · [Dekking’s A288176 proof](https://oeis.org/A288176) · [Dekking and Keane](https://arxiv.org/abs/2202.13548)
+The separate review found no public proof of these exact identities in the OEIS histories, companion entries, or targeted literature searches. Dekking gave an analogous recoding proof for a different rule in A288176. The contribution here is the finite recoding for the two stated rules, including the boundary correction for the second one. Priority beyond the sources searched remains open. [A288260 history](https://oeis.org/history?seq=A288260) · [Dekking's A288176 proof](https://oeis.org/A288176) · [Dekking and Keane](https://arxiv.org/abs/2202.13548)
 
 ## Reproduce
 

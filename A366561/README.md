@@ -1,6 +1,6 @@
 # A366561 signed divisor sum
 
-Let $T(n,k)$ count the pairs $1\le x,y\le n$ with $\gcd(x^2-y^2,n)=k$. For positive $n,k$ with $k\mid n$, Oudra’s identity is
+Let $T(n,k)$ count the pairs $1\le x,y\le n$ with $\gcd(x^2-y^2,n)=k$. For positive $n,k$ with $k\mid n$, Oudra's identity is
 
 $$
 T(n,k)=\gcd(n,2)(-1)^k\varphi(n/k)
@@ -21,7 +21,7 @@ Fix $g=\gcd(u,n)$. Canceling $g$ and then the factor $u/g$, which is coprime to 
 
 ## Prior work
 
-Ridouane Oudra proposed the signed form and the zero biconditional in 2025. The odd case is a direct consequence of Corollary 11 of Tóth’s 2014 paper, which builds on older work of Cohen. The diagonal counts recorded since 2003 in A062803 also determine the full triangle by reduction modulo divisors followed by Möbius inversion. The review found no earlier proof of the exact signed two-index presentation. The identity is a routine counting result. [A366561 history](https://oeis.org/history?seq=A366561) · [Tóth, Corollary 11](https://cs.uwaterloo.ca/journals/JIS/VOL17/Toth/toth12.pdf) · [Cohen](https://doi.org/10.1215/S0012-7094-54-02102-X) · [A062803](https://oeis.org/A062803)
+Ridouane Oudra proposed the signed form and the zero biconditional in 2025. The odd case is a direct consequence of Corollary 11 of Tóth's 2014 paper, which builds on older work of Cohen. The diagonal counts recorded since 2003 in A062803 also determine the full triangle by reduction modulo divisors followed by Möbius inversion. The review found no earlier proof of the exact signed two-index presentation. The identity is a routine counting result. [A366561 history](https://oeis.org/history?seq=A366561) · [Tóth, Corollary 11](https://cs.uwaterloo.ca/journals/JIS/VOL17/Toth/toth12.pdf) · [Cohen](https://doi.org/10.1215/S0012-7094-54-02102-X) · [A062803](https://oeis.org/A062803)
 
 ## Reproduce
 

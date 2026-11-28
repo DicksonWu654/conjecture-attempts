@@ -1,14 +1,14 @@
 version: v0.4
 project:
   name: Partial results for the A004290 record inequality
-  description: For least decimal 0–1 multiples, the strict record comparison holds for exponents at most
+  description: For least decimal 0-1 multiples, the strict record comparison holds for exponents at most
     two, for admissible indices at most 9k, and for several divisor and residue families. No prime power
     in range ties the benchmark. The general inequality remains open.
   authors:
-  - Dickson
+  - Dickson Wu
   license: Apache-2.0
   responsible_maintainers:
-  - Dickson
+  - Dickson Wu
 classification:
   arxiv:
   - math.NT

@@ -1,13 +1,13 @@
 version: v0.4
 project:
-  name: Scheuerle’s A291561 closed form
+  name: Scheuerle's A291561 closed form
   description: The subdiagonal of the coefficient triangle for arcsin(y sin x) is evaluated in factorial
     and gamma form. The proof extracts the first coefficient above the leading degree of a sine power.
   authors:
-  - Dickson
+  - Dickson Wu
   license: Apache-2.0
   responsible_maintainers:
-  - Dickson
+  - Dickson Wu
 classification:
   arxiv:
   - math.CO

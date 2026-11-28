@@ -4,10 +4,10 @@ project:
   description: Two left-to-right binary substitutions starting from 00 give the same length sequence.
     Finite block recodings prove the fourth-order recurrence in OEIS A288260 for both substitutions.
   authors:
-  - Dickson
+  - Dickson Wu
   license: Apache-2.0
   responsible_maintainers:
-  - Dickson
+  - Dickson Wu
 classification:
   arxiv:
   - math.CO
@@ -28,7 +28,7 @@ sources:
   relationship: background
   id: https://oeis.org/A288257
   note: The second substitution is also specified at https://oeis.org/A288466.
-- title: Dekking’s analogous argument for A288176
+- title: Dekking's analogous argument for A288176
   type: web discussion
   relationship: background
   id: https://oeis.org/A288176

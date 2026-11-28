@@ -1,6 +1,6 @@
 # A291561 closed form
 
-Let $T(r,c)$ be $(2r-1)!$ times the coefficient of $x^{2r-1}y^{2c-1}$ in $\arcsin(y\sin x)$. The sequence is $a(n)=-T(n+1,n)$ for $n\ge1$. Lean proves Scheuerle’s expression
+Let $T(r,c)$ be $(2r-1)!$ times the coefficient of $x^{2r-1}y^{2c-1}$ in $\arcsin(y\sin x)$. The sequence is $a(n)=-T(n+1,n)$ for $n\ge1$. Lean proves Scheuerle's expression
 
 $$
 a(n)=\frac{4^n n\,\Gamma(n-1/2)\Gamma(n+3/2)}{3\pi}

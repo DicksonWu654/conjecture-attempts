@@ -5,10 +5,10 @@ project:
     the sum of the divisors of n are coprime to n. This formalizes a known equivalent statement from the
     2018 USA IMO Team Selection Test.
   authors:
-  - Dickson
+  - Dickson Wu
   license: Apache-2.0
   responsible_maintainers:
-  - Dickson
+  - Dickson Wu
 classification:
   arxiv:
   - math.NT
