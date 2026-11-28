@@ -3,7 +3,7 @@
  "packages":
  [{"type": "path",
    "scope": "",
-   "name": "PrimePowerFive",
+   "name": "IntervalLCM",
    "manifestFile": "lake-manifest.json",
    "inherited": false,
    "dir": "../",

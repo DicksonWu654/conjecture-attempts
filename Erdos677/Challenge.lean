@@ -35,10 +35,32 @@ namespace Erdos677
 
 open Finset
 
-theorem erdos_677_length_five_of_early_prime_power :
-    ∀ (m n : ℕ), m ≥ n + 5 →
-      (∃ p e : ℕ, p.Prime ∧ e > 0 ∧ p ^ e ∈ Finset.Ioc n (n + 5)) →
-        lcmInterval m 5 ≠ lcmInterval n 5 := by
+def EarlyPower (n k : ℕ) : Prop :=
+  ∃ p e : ℕ, p.Prime ∧ 0 < e ∧ p ^ e ∈ Ioc n (n + k)
+
+def DoubledPair (m n k : ℕ) : Prop :=
+  ∃ u : ℕ, u ∈ Ioc n (n + k) ∧ 2 * u ∈ Ioc m (m + k)
+
+def SmallCofactor (n : ℕ) : Prop :=
+  ∃ a p e : ℕ, a ≤ 8 ∧ p.Prime ∧ 0 < e ∧ a * p ^ e ∈ Ioc n (n + 5)
+
+theorem length_five_small_cofactor {m n : ℕ} (hg : n + 5 ≤ m)
+    (h : SmallCofactor n ∨ SmallCofactor m) : lcmInterval m 5 ≠ lcmInterval n 5 := by
+  sorry
+
+theorem early_prime_power_upto_1024 {m n k p e : ℕ} (hk : 2 ≤ k) (hK : k ≤ 1024)
+    (hg : n + k ≤ m) (hp : p.Prime) (he : 0 < e) (hu : p ^ e ∈ Ioc n (n + k)) :
+    lcmInterval m k ≠ lcmInterval n k := by
+  sorry
+
+theorem doubled_upto_1024 {m n k u : ℕ} (hk : 2 ≤ k) (hK : k ≤ 1024)
+    (hg : n + k ≤ m) (hu : u ∈ Ioc n (n + k)) (hv : 2 * u ∈ Ioc m (m + k)) :
+    lcmInterval m k ≠ lcmInterval n k := by
+  sorry
+
+theorem collision_restriction {m n k : ℕ} (hk : 0 < k) (hg : n + k ≤ m)
+    (h : EarlyPower n k ∨ DoubledPair m n k) (eq : lcmInterval m k = lcmInterval n k) :
+    1024 < k ∧ 396738 ≤ m ∧ m < 729 * k := by
   sorry
 
 end Erdos677

@@ -1,8 +1,8 @@
 # Conjecture attempts
 
-I pointed gpt-6.2-sol and gpt-6.2-astra (run through Codex) at small open conjectures from OEIS and Erdős Problems to see what they could actually settle. Lean checks every proof in this repo. A separate review job then checked each complete claim against its source and searched for earlier work, and that search changed the verdicts: one "new" proof turned out to be a 2018 olympiad problem.
+I pointed gpt-6.2-sol and gpt-6.2-astra (run through Codex) at small open conjectures from OEIS and Erdős Problems to see what they could actually settle. Lean checks the formal proofs in this repo. The Erdős #677 README also gives a paper argument using Dusart's prime bound. A separate review job then checked each complete claim against its source and searched for earlier work, and that search changed the verdicts: one "new" proof turned out to be a 2018 olympiad problem.
 
-Short version: one result looks genuinely new (A288260), two are true but routine, one was already known, two are partial, and the searches found nothing in the ranges listed.
+Short version: one complete result looks genuinely new (A288260), two are true but routine, one was already known, two are partial, and the searches found nothing in the ranges listed.
 
 | Item | Verdict | Result |
 | --- | --- | --- |
@@ -11,7 +11,7 @@ Short version: one result looks genuinely new (A288260), two are true but routin
 | [A291561](A291561/) | Routine | Scheuerle's closed form follows by coefficient extraction. Sequence Machine reports an equivalent formula from 2022 without a proof. |
 | [A074882](A074882/) | Already known | Formalizes the strict inequality from the 2018 USA IMO Team Selection Test. |
 | [A004290](A004290/) | Partial | Strict record inequality for every admissible input at `k = 0, 1, 2`, the linear range, and several infinite families. Every prime power in range is excluded as a tie. |
-| [Erdős #677](Erdos677/) | Partial | Two disjoint length-five blocks have distinct LCMs when the earlier block contains a prime power. |
+| [Erdős #677](Erdos677/) | Partial | Lean excludes length-five collisions with a prime power times a cofactor at most eight in either block, and collisions with an earlier prime power or a doubled pair through length 1024. Beyond that, those witnessed collisions would require `396738 ≤ m < 729k`. Dusart's bound closes that range on paper. |
 | [A071524](searches/) | Null search | Matrix sizes 29-16,384 inclusive. |
 | [A067599](searches/) | Null search | Integers 2-100,000,000 by direct sweep and 100,000,001-9,999,999,999,999,999,999 by constrained tuples, inclusive. |
 | [A100474](searches/) | Null search | Computed indices 2-1,000 and tested 3-1,000 for primality. |

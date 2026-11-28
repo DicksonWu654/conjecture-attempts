@@ -2,7 +2,10 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "Erdos677.erdos_677_length_five_of_early_prime_power"
+    "Erdos677.length_five_small_cofactor",
+    "Erdos677.early_prime_power_upto_1024",
+    "Erdos677.doubled_upto_1024",
+    "Erdos677.collision_restriction"
   ],
   "definition_names": [],
   "permitted_axioms": [

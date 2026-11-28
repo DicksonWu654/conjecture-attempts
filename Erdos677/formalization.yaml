@@ -1,9 +1,13 @@
 version: v0.4
 project:
-  name: 'Erdős #677 for length five with an earlier prime power'
-  description: Two disjoint blocks of five consecutive positive integers have distinct least common multiples
-    if the earlier block contains a positive power of a prime. The proof compares the block products and
-    checks the bounded remaining cases in Lean.
+  name: 'Partial LCM collision exclusions for Erdős #677'
+  description: >-
+    Two disjoint blocks of five consecutive positive integers have distinct least
+    common multiples if either contains a prime power times a cofactor at most
+    eight. Through length 1024, the least common multiples differ if the earlier
+    block contains a prime power or if a later term is twice an earlier term.
+    At arbitrary positive length a collision with either witness requires length
+    at least 1025 and a later start at least 396738 and less than 729 times the length.
   authors:
   - Dickson Wu
   license: Apache-2.0
@@ -14,11 +18,15 @@ classification:
   - math.NT
   msc2020:
   - 11A05
+  - 11A41
   - 11B83
 sources:
-- title: Length-five exclusion for an earlier block containing a prime power
+- title: Scaled difference bound for a doubled pair in Erdős #677
   type: original-proof
   relationship: other
+  note: >-
+    The independent review found no previous uniform doubled-pair bound. The
+    length-five cofactor conclusion already follows from published results.
 - title: Erdős Problem 677
   type: web discussion
   relationship: background
@@ -28,16 +36,34 @@ sources:
   type: paper
   relationship: background
   id: https://ijmttjournal.org/public/assets/volume-72/issue-9/IJMTT-V72I9P101.pdf
-  location: Sections 5-6 and 8
-  note: Published product bounds and exclusions for a prime power in the later block.
+  location: Proposition 6, Proposition 16, Sections 5 and 6.4, and equation (290)
+  note: >-
+    Their transport bound and larger finite search imply the length-five
+    cofactor conclusion. They also give product bounds and later-block exclusions.
+- title: Estimates of Some Functions Over Primes without R.H.
+  type: paper
+  relationship: background
+  id: https://arxiv.org/pdf/1002.0442v1
+  authors:
+  - Pierre Dusart
+  location: Proposition 6.8 in arXiv v1
+  note: Supplies the all-length paper step. The Lean implication assumes the prime interval.
 - title: Cambie on Erdős Problem 677
   type: paper
   relationship: background
   id: https://arxiv.org/abs/2410.09138
   authors:
   - Stijn Cambie
+  location: Section 1, length two
+- title: Farhi's LCM bound for arithmetic progressions
+  type: paper
+  relationship: background
+  id: https://arxiv.org/pdf/0803.0290
+  location: Theorem 3
 status:
-  scope: Length five with a prime power in the earlier block.
+  scope: >-
+    Length five with a cofactor witness in either block, two witnessed exclusions
+    at lengths 2 through 1024, and a three-way restriction on witnessed collisions.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -48,38 +74,54 @@ automation:
   methods:
   - method: agent
     models:
-    - gpt-6.2-sol
+    - gpt-6.2-astra
     framework: Codex
-    tool_setup: Proof search, Lean formalization, and local kernel checks.
+    tool_setup: Mathematical proof, Lean formalization, finite certificates, and local kernel checks.
   - method: agent
     models:
     - gpt-6.2-sol
     framework: Codex
-    tool_setup: Packaging and verification.
-  notes: The human operator chose the tasks and commissioned the proof jobs. The agents developed and
-    checked the proofs.
+    tool_setup: Earlier length-five proof, independent review, and packaging.
+  notes: The human operator chose the task and commissioned the proof and review jobs.
 fidelity:
-  divergences: The block length is fixed to five and the earlier block has a prime-power hypothesis. The
-    interval LCM definition is copied verbatim from Formal Conjectures.
+  divergences: >-
+    These are partial results with explicit witnesses and bounds. The unrestricted
+    conjecture remains open. The interval LCM definition is copied verbatim from
+    Formal Conjectures. The all-length witness exclusion is a paper argument.
 review:
   status: agent-reviewed
   reviewers:
-  - Codex packaging audit
-  notes: The packaging audit checked the upstream definition, theorem hypotheses, scope of the partial
-    claim, and Lean axioms. See README.md.
+  - Separate Codex review job (gpt-6.2-sol)
+  notes: >-
+    The reviewer independently rebuilt the original Lean sources, audited the
+    statement types and axioms, checked the paper step and prior literature, and
+    recomputed the finite arithmetic. See README.md for the scope and caveats.
 alignment:
   namespace: Erdos677
   statements:
-  - source: Length-five exclusion for an earlier block containing a prime power
-    lean: Erdos677.erdos_677_length_five_of_early_prime_power
+  - source: Erdős #677, length five with a small cofactor in either block
+    lean: Erdos677.length_five_small_cofactor
     module: Solution
     status: proved
-    note: The theorem and its scope are explained in README.md.
+    note: The positive cofactor condition follows from membership in the block.
+  - source: Erdős #677, earlier prime power at lengths 2 through 1024
+    lean: Erdos677.early_prime_power_upto_1024
+    module: Solution
+    status: proved
+  - source: Erdős #677, doubled pair at lengths 2 through 1024
+    lean: Erdos677.doubled_upto_1024
+    module: Solution
+    status: proved
+  - source: Erdős #677, necessary conditions on a witnessed collision
+    lean: Erdos677.collision_restriction
+    module: Solution
+    status: proved
+    note: All three numeric bounds must hold simultaneously.
 acknowledgements: Lean, Mathlib, and the sources and contributors listed above.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjecturesForMathlib/Algebra/GCDMonoid/Finset.lean
   relationship: builds-on
   note: Source of the interval LCM definition.
-- id: https://github.com/qrdlgit/erdos677
+- id: https://github.com/qrdlgit/erdos677/tree/d64211ecdc02693a11a7bf0468be10f06b6ec48d
   relationship: other
-  note: Formal reductions for the same general problem.
+  note: Prior formal work on prime-power transport and fixed-gap finiteness.
