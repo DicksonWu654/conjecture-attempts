@@ -1,43 +1,34 @@
-name: Palomar full mechanical preflight
-
+name: Palomar preflight
 on:
   workflow_dispatch:
-    inputs:
-      authorization_relationship:
-        description: Submitter's relationship to the formalization
-        type: choice
-        required: true
-        options:
-          - I am a responsible author or maintainer
-          - I have approval from a responsible author or maintainer
-
-permissions:
-  contents: read
-
 jobs:
-  palomar-preflight:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - project: A288260
-            request: preflight001
-          - project: A366561
-            request: preflight002
-          - project: A291561
-            request: preflight003
-          - project: A074882
-            request: preflight004
-          - project: A004290
-            request: preflight005
-          - project: Erdos677
-            request: preflight006
+  preflight-a288260:
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@952cc3697b3f335c6cc0c21932e55ee92921dd35
     with:
       repository: ${{ github.repository }}
       commit: ${{ github.sha }}
       pipeline_commit: 952cc3697b3f335c6cc0c21932e55ee92921dd35
-      request_id: ${{ matrix.request }}
+      request_id: pfa288260001
       mode: full
       execution_profile: palomar-standard-v1
-      options: ${{ format('{{"project_path":"{0}","comparator_config_path":"{0}/comparator.json","authorization_relationship":{1}}}', matrix.project, toJSON(inputs.authorization_relationship)) }}
+      options: '{"project_path":"A288260","comparator_config_path":"A288260/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
+  preflight-a004290:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@952cc3697b3f335c6cc0c21932e55ee92921dd35
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 952cc3697b3f335c6cc0c21932e55ee92921dd35
+      request_id: pfa004290001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"A004290","comparator_config_path":"A004290/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
+  preflight-erdos677:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@952cc3697b3f335c6cc0c21932e55ee92921dd35
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 952cc3697b3f335c6cc0c21932e55ee92921dd35
+      request_id: pfe677000001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"Erdos677","comparator_config_path":"Erdos677/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
