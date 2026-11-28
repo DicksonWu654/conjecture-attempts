@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "A366561.signed_divisor_sum",
+    "A366561.eq_zero_of_not_dvd",
+    "A366561.signed_triangle",
+    "A366561.zero_iff_counterexample",
+    "A366561.zero_iff_false"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

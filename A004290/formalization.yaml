@@ -1,0 +1,153 @@
+version: v0.4
+project:
+  name: Partial results for the A004290 record inequality
+  description: For least decimal 0–1 multiples, the strict record comparison holds for exponents at most
+    two, for admissible indices at most 9k, and for several divisor and residue families. No prime power
+    in range ties the benchmark. The general inequality remains open.
+  authors:
+  - Dickson
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dickson
+classification:
+  arxiv:
+  - math.NT
+  - math.CO
+  msc2020:
+  - 11A63
+  - 11B13
+sources:
+- title: OEIS A004290 and the record question
+  type: web discussion
+  relationship: adapts
+  id: https://oeis.org/A004290
+  location: Comments and formula
+  contributors:
+  - name: David Radcliffe
+    role: problem proposer
+  note: The project proves restricted variants, a subset criterion, and the known benchmark.
+- title: Proof of the A004290 benchmark
+  type: web discussion
+  relationship: formalizes
+  id: https://oeis.org/wiki/User%3AFUNG_Cheok_Yin/proof%28i%29_A004290
+  authors:
+  - FUNG Cheok Yin
+- title: Pigeonholes and Repunits
+  type: paper
+  relationship: background
+  id: https://doi.org/10.4169/amer.math.monthly.121.06.529
+status:
+  scope: The benchmark, minimum existence, subset criterion, restricted strict inequalities, and prime-power
+    non-equality in README.md.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - gpt-6.2-astra
+    framework: Codex
+    tool_setup: Proof search, Lean formalization, and local kernel checks.
+  - method: agent
+    models:
+    - gpt-6.2-sol
+    framework: Codex
+    tool_setup: Packaging and verification.
+  notes: The human operator chose the tasks and commissioned the proof jobs. The agents developed and
+    checked the proofs.
+fidelity:
+  divergences: The unrestricted comparison and a strict inequality for all prime powers remain open. The
+    least-multiple definition is copied verbatim from Formal Conjectures.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Codex packaging audit
+  notes: The packaging audit checked the upstream definition, theorem hypotheses, scope of the partial
+    claim, and Lean axioms. See README.md.
+alignment:
+  namespace: OeisA4290
+  statements:
+  - source: OEIS A004290 and the record question
+    lean: OeisA4290.benchmark_closed_form
+    module: Solution
+    status: proved
+    note: The theorem and its scope are explained in README.md.
+  - source: OEIS A004290 and the record question
+    lean: OeisA4290.least_multiple_mem
+    module: Solution
+    status: proved
+    note: The theorem and its scope are explained in README.md.
+  - source: OEIS A004290 and the record question
+    lean: OeisA4290.record_iff
+    module: Solution
+    status: proved
+    note: The theorem and its scope are explained in README.md.
+  - source: OEIS A004290 and the record question
+    lean: OeisA4290.record_zero
+    module: Solution
+    status: proved
+    note: The theorem and its scope are explained in README.md.
+  - source: OEIS A004290 and the record question
+    lean: OeisA4290.record_at_exponent_zero
+    module: Solution
+    status: proved
+    note: The theorem and its scope are explained in README.md.
+  - source: OEIS A004290 and the record question
+    lean: OeisA4290.record_at_one
+    module: Solution
+    status: proved
+    note: The theorem and its scope are explained in README.md.
+  - source: OEIS A004290 and the record question
+    lean: OeisA4290.record_at_two
+    module: Solution
+    status: proved
+    note: The theorem and its scope are explained in README.md.
+  - source: OEIS A004290 and the record question
+    lean: OeisA4290.record_for_linear_range
+    module: Solution
+    status: proved
+    note: The theorem and its scope are explained in README.md.
+  - source: OEIS A004290 and the record question
+    lean: OeisA4290.record_for_divisor
+    module: Solution
+    status: proved
+    note: The theorem and its scope are explained in README.md.
+  - source: OEIS A004290 and the record question
+    lean: OeisA4290.record_of_base_divisor
+    module: Solution
+    status: proved
+    note: The theorem and its scope are explained in README.md.
+  - source: OEIS A004290 and the record question
+    lean: OeisA4290.record_of_plus_divisor
+    module: Solution
+    status: proved
+    note: The theorem and its scope are explained in README.md.
+  - source: OEIS A004290 and the record question
+    lean: OeisA4290.record_of_reachable
+    module: Solution
+    status: proved
+    note: The theorem and its scope are explained in README.md.
+  - source: OEIS A004290 and the record question
+    lean: OeisA4290.record_of_double
+    module: Solution
+    status: proved
+    note: The theorem and its scope are explained in README.md.
+  - source: OEIS A004290 and the record question
+    lean: OeisA4290.prime_power_no_tie_in_range
+    module: Solution
+    status: proved
+    note: The theorem and its scope are explained in README.md.
+  - source: OEIS A004290 and the record question
+    lean: OeisA4290.record_for_prime_power_divisor
+    module: Solution
+    status: proved
+    note: The theorem and its scope are explained in README.md.
+acknowledgements: Lean, Mathlib, and the sources and contributors listed above.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/OEIS/4290.lean
+  relationship: builds-on
+  note: Source of the least-multiple definition and unrestricted statement.

@@ -1,0 +1,103 @@
+version: v0.4
+project:
+  name: Oudra’s signed divisor sum for A366561
+  description: The number of pairs whose square difference has gcd k with n satisfies Oudra’s signed divisor-sum
+    identity for positive indices. The same count refutes the proposed zero biconditional at (4, 2). The
+    odd case is a consequence of an earlier theorem of Tóth.
+  authors:
+  - Dickson
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dickson
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11A07
+  - 11A25
+sources:
+- title: OEIS A366561
+  type: web discussion
+  relationship: independently-proves
+  id: https://oeis.org/history/view?seq=A366561&v=14
+  location: Formula, signed identities and zero biconditional
+  contributors:
+  - name: Ridouane Oudra
+    role: problem proposer
+  note: The signed identities are proved and the zero biconditional is refuted.
+- title: Counting Solutions of Quadratic Congruences in Several Variables Revisited
+  type: paper
+  relationship: background
+  id: https://cs.uwaterloo.ca/journals/JIS/VOL17/Toth/toth12.pdf
+  authors:
+  - László Tóth
+  location: Corollary 11
+- title: OEIS diagonal counts A062803
+  type: web discussion
+  relationship: background
+  id: https://oeis.org/A062803
+  location: Prime-power formulas
+- title: OEIS totient triangle A054523
+  type: web discussion
+  relationship: background
+  id: https://oeis.org/A054523
+status:
+  scope: The totient formula assumes k divides n. The A054523 formula uses positive indices. The refutation
+    applies to the published triangle.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - gpt-6.2-sol
+    framework: Codex
+    tool_setup: Proof search, Lean formalization, and local kernel checks.
+  - method: agent
+    models:
+    - gpt-6.2-sol
+    framework: Codex
+    tool_setup: Review, packaging, and verification.
+  notes: The human operator chose the tasks and commissioned the proof jobs. The agents developed and
+    checked the proofs.
+fidelity:
+  divergences: The formal claims use positive indices for the signed identity because the source triangle
+    is specified there.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Separate Codex review job (gpt-6.2-sol)
+  notes: A separate agent checked the proof, statement fidelity, and prior work. See README.md.
+alignment:
+  namespace: A366561
+  statements:
+  - source: OEIS A366561
+    lean: A366561.signed_divisor_sum
+    module: Solution
+    status: proved
+    note: The theorem and its scope are explained in README.md.
+  - source: OEIS A366561
+    lean: A366561.eq_zero_of_not_dvd
+    module: Solution
+    status: proved
+    note: The theorem and its scope are explained in README.md.
+  - source: OEIS A366561
+    lean: A366561.signed_triangle
+    module: Solution
+    status: proved
+    note: The theorem and its scope are explained in README.md.
+  - source: OEIS A366561
+    lean: A366561.zero_iff_counterexample
+    module: Solution
+    status: proved
+    note: The theorem and its scope are explained in README.md.
+  - source: OEIS A366561
+    lean: A366561.zero_iff_false
+    module: Solution
+    status: proved
+    note: The theorem and its scope are explained in README.md.
+acknowledgements: Lean, Mathlib, and the sources and contributors listed above.

@@ -1,0 +1,73 @@
+version: v0.4
+project:
+  name: Two binary substitution length identities
+  description: Two left-to-right binary substitutions starting from 00 give the same length sequence.
+    Finite block recodings prove the fourth-order recurrence in OEIS A288260 for both substitutions.
+  authors:
+  - Dickson
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dickson
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05A15
+  - 68R15
+sources:
+- title: Proof of both A288260 substitution length identities
+  type: original-proof
+  relationship: other
+- title: OEIS A288260
+  type: web discussion
+  relationship: background
+  id: https://oeis.org/A288260
+  location: Formula and conjectures
+- title: OEIS companion substitutions A288257 and A288466
+  type: web discussion
+  relationship: background
+  id: https://oeis.org/A288257
+  note: The second substitution is also specified at https://oeis.org/A288466.
+- title: Dekking’s analogous argument for A288176
+  type: web discussion
+  relationship: background
+  id: https://oeis.org/A288176
+  location: February 2020 proof comment
+status:
+  scope: Both identities at every natural iteration index.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - gpt-6.2-sol
+    framework: Codex
+    tool_setup: Proof search, Lean formalization, and local kernel checks.
+  - method: agent
+    models:
+    - gpt-6.2-sol
+    framework: Codex
+    tool_setup: Review, packaging, and verification.
+  notes: The human operator chose the tasks and commissioned the proof jobs. The agents developed and
+    checked the proofs.
+fidelity:
+  divergences: The recurrence starts at index zero. The scan copies unmatched zeros.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Separate Codex review job (gpt-6.2-sol)
+  notes: A separate agent checked the proof, statement fidelity, and prior work. See README.md.
+alignment:
+  namespace: A288260
+  statements:
+  - source: Proof of both A288260 substitution length identities
+    lean: A288260.substitution_lengths
+    module: Solution
+    status: proved
+    note: The theorem and its scope are explained in README.md.
+acknowledgements: Lean, Mathlib, and the sources and contributors listed above.

@@ -1,0 +1,85 @@
+version: v0.4
+project:
+  name: 'Erdős #677 for length five with an earlier prime power'
+  description: Two disjoint blocks of five consecutive positive integers have distinct least common multiples
+    if the earlier block contains a positive power of a prime. The proof compares the block products and
+    checks the bounded remaining cases in Lean.
+  authors:
+  - Dickson
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dickson
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11A05
+  - 11B83
+sources:
+- title: Length-five exclusion for an earlier block containing a prime power
+  type: original-proof
+  relationship: other
+- title: Erdős Problem 677
+  type: web discussion
+  relationship: background
+  id: https://www.erdosproblems.com/677
+  location: Equal-length disjoint blocks
+- title: Danesh and Bianchetti on LCMs of consecutive integers
+  type: paper
+  relationship: background
+  id: https://ijmttjournal.org/public/assets/volume-72/issue-9/IJMTT-V72I9P101.pdf
+  location: Sections 5–6 and 8
+  note: Published product bounds and exclusions for a prime power in the later block.
+- title: Cambie on Erdős Problem 677
+  type: paper
+  relationship: background
+  id: https://arxiv.org/abs/2410.09138
+  authors:
+  - Stijn Cambie
+status:
+  scope: Length five with a prime power in the earlier block.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - gpt-6.2-sol
+    framework: Codex
+    tool_setup: Proof search, Lean formalization, and local kernel checks.
+  - method: agent
+    models:
+    - gpt-6.2-sol
+    framework: Codex
+    tool_setup: Packaging and verification.
+  notes: The human operator chose the tasks and commissioned the proof jobs. The agents developed and
+    checked the proofs.
+fidelity:
+  divergences: The block length is fixed to five and the earlier block has a prime-power hypothesis. The
+    interval LCM definition is copied verbatim from Formal Conjectures.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Codex packaging audit
+  notes: The packaging audit checked the upstream definition, theorem hypotheses, scope of the partial
+    claim, and Lean axioms. See README.md.
+alignment:
+  namespace: Erdos677
+  statements:
+  - source: Length-five exclusion for an earlier block containing a prime power
+    lean: Erdos677.erdos_677_length_five_of_early_prime_power
+    module: Solution
+    status: proved
+    note: The theorem and its scope are explained in README.md.
+acknowledgements: Lean, Mathlib, and the sources and contributors listed above.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjecturesForMathlib/Algebra/GCDMonoid/Finset.lean
+  relationship: builds-on
+  note: Source of the interval LCM definition.
+- id: https://github.com/qrdlgit/erdos677
+  relationship: other
+  note: Formal reductions for the same general problem.

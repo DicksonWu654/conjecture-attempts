@@ -1,0 +1,83 @@
+version: v0.4
+project:
+  name: Scheuerle’s A291561 closed form
+  description: The subdiagonal of the coefficient triangle for arcsin(y sin x) is evaluated in factorial
+    and gamma form. The proof extracts the first coefficient above the leading degree of a sine power.
+  authors:
+  - Dickson
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dickson
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05A15
+  - 33B15
+sources:
+- title: OEIS A291561 gamma conjecture
+  type: web discussion
+  relationship: independently-proves
+  id: https://oeis.org/A291561
+  location: Formula
+  contributors:
+  - name: Thomas Scheuerle
+    role: problem proposer
+  note: The separate literature review found no previous proof of this exact formula.
+- title: OEIS A291560 coefficient triangle
+  type: web discussion
+  relationship: background
+  id: https://oeis.org/A291560
+  location: Formula and PARI program
+- title: Sequence Machine formula for A291561
+  type: web discussion
+  relationship: background
+  id: https://sequencedb.net/s/A291561
+  note: Equivalent double-factorial formula reported from 2022 with 18 matching terms.
+status:
+  scope: Both forms hold at every index n at least 1.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - gpt-6.2-sol
+    framework: Codex
+    tool_setup: Proof search, Lean formalization, and local kernel checks.
+  - method: agent
+    models:
+    - gpt-6.2-sol
+    framework: Codex
+    tool_setup: Review, packaging, and verification.
+  notes: The human operator chose the tasks and commissioned the proof jobs. The agents developed and
+    checked the proofs.
+fidelity:
+  divergences: Formal power series over the rationals are used for the defining coefficients.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Separate Codex review job (gpt-6.2-sol)
+  notes: A separate agent checked the proof, statement fidelity, and prior work. See README.md.
+alignment:
+  namespace: A291561
+  statements:
+  - source: OEIS A291561 gamma conjecture
+    lean: A291561.factorial_formula
+    module: Solution
+    status: proved
+    note: The theorem and its scope are explained in README.md.
+  - source: OEIS A291561 gamma conjecture
+    lean: A291561.scheuerle_formula
+    module: Solution
+    status: proved
+    note: The theorem and its scope are explained in README.md.
+acknowledgements: Lean, Mathlib, and the sources and contributors listed above.
+related_formalizations:
+- id: https://sequencedb.net/lean/A291561#P14283478984760239409
+  relationship: other
+  note: Earlier Lean program for the equivalent expression, with term matching evidence.

@@ -1,0 +1,76 @@
+version: v0.4
+project:
+  name: The A074882 coprime counting inequality
+  description: For a positive integer n with two distinct prime divisors, fewer than n integers up through
+    the sum of the divisors of n are coprime to n. This formalizes a known equivalent statement from the
+    2018 USA IMO Team Selection Test.
+  authors:
+  - Dickson
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dickson
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11A25
+sources:
+- title: 2018 USA IMO Team Selection Test
+  type: other
+  relationship: formalizes
+  id: https://web.evanchen.cc/exams/IMO-2018-TST.pdf#page=1
+  location: Problem 1
+  contributors:
+  - name: Ashwin Sah
+    role: problem proposer
+- title: Solutions to the 2018 USA IMO Team Selection Test
+  type: other
+  relationship: adapts
+  id: https://web.evanchen.cc/exams/sols-TST-IMO-2018.pdf#page=4
+  authors:
+  - Evan Chen
+  location: Section 1.1, second solution
+  note: The Lean proof uses the same density and deficit estimate with a recursive sieve error.
+- title: OEIS A074882
+  type: web discussion
+  relationship: background
+  id: https://oeis.org/A074882
+status:
+  scope: The strict inequality for n with at least two distinct prime divisors.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - gpt-6.2-sol
+    framework: Codex
+    tool_setup: Proof search, Lean formalization, and local kernel checks.
+  - method: agent
+    models:
+    - gpt-6.2-sol
+    framework: Codex
+    tool_setup: Review, packaging, and verification.
+  notes: The human operator chose the tasks and commissioned the proof jobs. The agents developed and
+    checked the proofs.
+fidelity:
+  divergences: The contest uses the nth integer coprime to n. The equivalent count through the divisor
+    sum is the OEIS formulation.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Separate Codex review job (gpt-6.2-sol)
+  notes: A separate agent checked the proof, statement fidelity, and prior work. See README.md.
+alignment:
+  namespace: A074882
+  statements:
+  - source: 2018 USA IMO Team Selection Test
+    lean: A074882.a074882
+    module: Solution
+    status: proved
+    note: The theorem and its scope are explained in README.md.
+acknowledgements: Lean, Mathlib, and the sources and contributors listed above.
